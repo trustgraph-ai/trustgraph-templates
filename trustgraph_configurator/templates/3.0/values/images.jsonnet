@@ -29,7 +29,7 @@ local version = import "version.jsonnet";
     trustgraph_mcp: "docker.io/trustgraph/trustgraph-mcp:" + version,
     trustgraph_unstructured: "docker.io/trustgraph/trustgraph-unstructured:" + version,
     trustgraph_enterprise: "docker.io/trustgraph/trustgraph-enterprise:1.2.4",
-    erp_demo: "docker.io/trustgraph/erp-demo-service:0.9.0",
+    erp_demo: "docker.io/trustgraph/demo-erp-service:0.9.0",
     trustgraph_docling: "docker.io/trustgraph/trustgraph-docling:" + version,
     qdrant: "docker.io/qdrant/qdrant:v1.18.0",
     memgraph_mage: "docker.io/memgraph/memgraph-mage:3.10.1",

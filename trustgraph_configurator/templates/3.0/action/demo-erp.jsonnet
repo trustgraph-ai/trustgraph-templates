@@ -31,6 +31,8 @@ local images = import "values/images.jsonnet";
             ] + $["pub-sub-args"] + [
                         "--log-level",
                         logLevel,
+                        "--topic",
+                        "demo-erp",
                     ])
                     .with_limits(cpuLimit, memoryLimit)
                     .with_reservations(cpuReservation, memoryReservation);
