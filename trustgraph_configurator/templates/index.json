@@ -25,6 +25,12 @@
             "description": "Execution orchestration engine with versioned knowledge graphs, action services, and planner-driven workflows",
             "version": "3.0.1",
             "status": "alpha"
+        },
+        {
+            "name": "3.1",
+            "description": "Extended orchestration with new action types, end-to-end execution flows, and enhanced planner capabilities",
+            "version": "3.1.0-rc1",
+            "status": "alpha"
         }
     ],
     "platforms": [
