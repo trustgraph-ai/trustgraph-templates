@@ -8,6 +8,7 @@ local url = import "values/url.jsonnet";
 
     parameters +:: {
         "agent-manager-concurrency": 1,
+        "graph-diff-rag-concurrency": 1,
         "graph-rag-concurrency": 1,
         "graph-rag-entity-limit": 50,
         "graph-rag-triple-limit": 30,
@@ -59,6 +60,7 @@ local url = import "values/url.jsonnet";
         local pars = $.parameters,
 
         local agentManagerConc = pars["agent-manager-concurrency"],
+        local graphDiffRagConc = pars["graph-diff-rag-concurrency"],
         local graphRagConc = pars["graph-rag-concurrency"],
         local entityLimit = pars["graph-rag-entity-limit"],
         local tripleLimit = pars["graph-rag-triple-limit"],
@@ -95,6 +97,7 @@ local url = import "values/url.jsonnet";
 
         local retrieval = "trustgraph.retrieval",
         local agentOrchestrator = "trustgraph.agent.orchestrator.Processor",
+        local graphDiffRag = "%s.graph_diff_rag.rag.Processor" % retrieval,
         local graphRag = "%s.graph_rag.Processor" % retrieval,
         local documentRag = "%s.document_rag.Processor" % retrieval,
         local nlpQuery = "%s.nlp_query.Processor" % retrieval,
@@ -141,6 +144,13 @@ local url = import "values/url.jsonnet";
                                 params: {
                                     id: "query-formulation",
                                     concurrency: queryFormulationConc,
+                                } + $["pub-sub-params"],
+                            },
+                            {
+                                class: graphDiffRag,
+                                params: {
+                                    id: "graph-diff-rag",
+                                    concurrency: graphDiffRagConc,
                                 } + $["pub-sub-params"],
                             },
                             {
