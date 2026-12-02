@@ -16,7 +16,7 @@
         {
             "name": "2.11",
             "description": "Improved ontology support with CLI ontology utilities and NL-to-SPARQL retrieval",
-            "version": "2.11.7",
+            "version": "2.11.8",
             "status": "stable",
             "recommended": true
         },
@@ -29,7 +29,7 @@
         {
             "name": "3.1",
             "description": "Extended orchestration with new action types, end-to-end execution flows, and enhanced planner capabilities",
-            "version": "3.1.0-rc1",
+            "version": "3.1.0-rc6",
             "status": "alpha"
         }
     ],
