@@ -37,6 +37,37 @@
                     "fixed_in": "2.11.2"
                 }
             ]
+        },
+        {
+            "id": "GHSA-3jqf-98fm-x22c",
+            "severity": "high",
+            "summary": "Caller-supplied user-context reaches policy filtering: any reader can claim roles, entitlements and override authorities",
+            "description": "The gateway lets a caller put their own user-context in a request body, and the policy-filtered query services trust it. Any authenticated user with read access can claim any roles, entitlements or override authorities, and policy filtering evaluates the claim as if IAM had signed it. This defeats policy filtering where policies are loaded.",
+            "url": "https://github.com/trustgraph-ai/trustgraph/security/advisories/GHSA-3jqf-98fm-x22c",
+            "affects": [
+                {
+                    "template": "2.9",
+                    "versions": "<=2.9.13"
+                },
+                {
+                    "template": "2.10",
+                    "versions": "<=2.10.21"
+                },
+                {
+                    "template": "2.11",
+                    "versions": "<=2.11.7",
+                    "fixed_in": "2.11.8"
+                },
+                {
+                    "template": "3.0",
+                    "versions": "<=3.0.1"
+                },
+                {
+                    "template": "3.1",
+                    "versions": "<=3.1.0-rc5",
+                    "fixed_in": "3.1.0-rc6"
+                }
+            ]
         }
     ]
 }
