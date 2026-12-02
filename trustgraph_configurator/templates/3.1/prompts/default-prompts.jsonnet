@@ -100,6 +100,11 @@
             "response-type": "text",
         },
 
+        "graph-diff-rag":: {
+            "prompt": importstr "graph-diff-rag.txt",
+            "response-type": "text",
+        },
+
         "agent-react":: {
             "prompt": importstr "agent-prompt.txt",
             "response-type": "text"

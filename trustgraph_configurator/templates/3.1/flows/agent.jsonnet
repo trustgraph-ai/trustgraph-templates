@@ -21,6 +21,7 @@ llm_services + mcp_service + {
     // External interfaces for agent operations
     "interfaces" +: {
         "agent": request_response_if("agent:{workspace}:{id}"),
+        "graph-diff-rag": request_response_if("graph-diff-rag:{workspace}:{id}"),
         "orchestrator": request_response_if("orchestrator:{workspace}:{id}"),
         "query-formulation": request_response_if("query-formulation:{workspace}:{id}"),
         "planner": request_response_if("planner:{workspace}:{id}"),
@@ -54,6 +55,20 @@ llm_services + mcp_service + {
                 explainability: flow("triples-store:{workspace}:{id}"),
                 "librarian-request": librarian_request,
                 "librarian-response": librarian_response,
+            },
+        },
+
+        // Graph diff RAG compares graph states using triples, prompt, and reranker
+        "graph-diff-rag:{id}": {
+            topics: {
+                request: request("graph-diff-rag:{workspace}:{id}"),
+                response: response("graph-diff-rag:{workspace}:{id}"),
+                "triples-request": request("triples:{workspace}:{id}"),
+                "triples-response": response("triples:{workspace}:{id}"),
+                "prompt-request": request("prompt-rag:{workspace}:{id}"),
+                "prompt-response": response("prompt-rag:{workspace}:{id}"),
+                "reranker-request": request("reranker:{workspace}:{id}"),
+                "reranker-response": response("reranker:{workspace}:{id}"),
             },
         },
 
