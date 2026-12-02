@@ -68,6 +68,37 @@
                     "fixed_in": "3.1.0-rc6"
                 }
             ]
+        },
+        {
+            "id": "GHSA-g28m-2xv7-gp45",
+            "severity": "medium",
+            "summary": "Cross-workspace document read: GET /api/v1/document-stream authorises documents:read system-wide, then streams from the workspace named in the query",
+            "description": "GET /api/v1/document-stream authorises documents:read at system level then streams the document from whichever workspace the query string names. A reader or writer bound to workspace A can download a document stored in workspace B if they know its id. The route is registered with an empty resource so IAM skips the workspace scope check. Every other librarian path checks the workspace.",
+            "url": "https://github.com/trustgraph-ai/trustgraph/security/advisories/GHSA-g28m-2xv7-gp45",
+            "affects": [
+                {
+                    "template": "2.9",
+                    "versions": "<=2.9.13"
+                },
+                {
+                    "template": "2.10",
+                    "versions": "<=2.10.21"
+                },
+                {
+                    "template": "2.11",
+                    "versions": "<=2.11.8",
+                    "fixed_in": "2.11.9"
+                },
+                {
+                    "template": "3.0",
+                    "versions": "<=3.0.1"
+                },
+                {
+                    "template": "3.1",
+                    "versions": "<=3.1.0-rc6",
+                    "fixed_in": "3.1.0-rc7"
+                }
+            ]
         }
     ]
 }
