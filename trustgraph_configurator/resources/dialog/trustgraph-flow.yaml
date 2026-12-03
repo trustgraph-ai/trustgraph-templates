@@ -22,10 +22,6 @@ steps:
           value: "3.1"
           description: "Extended orchestration with new action types, end-to-end execution flows, and enhanced planner capabilities"
           badge: alpha
-        - label: "TrustGraph 3.0"
-          value: "3.0"
-          description: "Execution orchestration engine with versioned knowledge graphs, action services, and planner-driven workflows"
-          badge: alpha
         - label: "TrustGraph 2.11"
           value: "2.11"
           description: "Improved ontology support with CLI ontology utilities and NL-to-SPARQL retrieval"
