@@ -8,6 +8,18 @@ There are two utilities here:
 - `generate-all`: Generates the release bundle for releases.  You won't
   need to use this unless you are managing releases.
   
+## Agent-based knowledge extraction
+
+After deploying this template with a configured LLM, start a separate Graph RAG
+flow using the `agent-extraction` blueprint:
+
+```bash
+tg-start-flow -n agent-extraction -i agent-extraction -d "Agent knowledge extraction"
+```
+
+Load documents into that flow so its agent can extract entities and relationships
+from document chunks.
+
 ## `generate-all`
 
 Previously, this generates a full set of all vector DB / triple store / LLM
