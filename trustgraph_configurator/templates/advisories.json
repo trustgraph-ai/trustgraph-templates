@@ -100,5 +100,20 @@
                 }
             ]
         }
+        },
+        {
+            "id": "GHSA-7j9x-2g4h-whgj",
+            "severity": "high",
+            "summary": "Reader-role users can write and delete knowledge-graph triples via the triples service route",
+            "description": "The gateway authorises POST /api/v1/flow/{flow}/service/triples with triples:read, but the triples query service behind it also performs writes, deletes, purge and revert when the request body sets the operation field accordingly. A user with only the built-in reader role can therefore add, delete, purge and revert knowledge-graph triples in their workspace. The correctly-guarded import socket for the same data requires triples:write, which is granted only to writer and admin roles.",
+            "url": "https://github.com/trustgraph-ai/trustgraph/security/advisories/GHSA-7j9x-2g4h-whgj",
+            "affects": [
+                {
+                    "template": "3.1",
+                    "versions": ">=3.1.0-rc13",
+                    "fixed_in": "3.1.1"
+                }
+            ]
+        }
     ]
 }
