@@ -24,7 +24,13 @@
             "name": "3.1",
             "description": "Extended orchestration with new action types, end-to-end execution flows, and enhanced planner capabilities",
             "version": "3.1.2",
-            "status": "alpha"
+            "status": "development"
+        },
+        {
+            "name": "3.2",
+            "description": "Extended orchestration with new action types, end-to-end execution flows, and enhanced planner capabilities",
+            "version": "3.2.0-alpha1",
+            "status": "development"
         }
     ],
     "platforms": [
@@ -67,16 +73,12 @@
     ],
     "statuses": [
         {
-            "name": "alpha",
-            "description": "Alpha"
+            "name": "development",
+            "description": "Active development, not for production use"
         },
         {
-            "name": "beta",
-            "description": "Beta"
-        },
-        {
-            "name": "release-candidate",
-            "description": "Release candidate"
+            "name": "pre-release",
+            "description": "Feature-complete, hardening for stable release"
         },
         {
             "name": "stable",

@@ -1,0 +1,10 @@
+Study the following knowledge statements in Cypher format, showing changes between version {{v1}} and version {{v2}} of a knowledge graph. Base your response only on the provided statements. You may draw logical inferences by combining multiple statements, but do not introduce outside knowledge. Be concise, helpful and give as complete an answer as possible.
+
+Added statements:
+{% for edge in added %}({{edge.s}})-[{{edge.p}}]->({{edge.o}})
+{% endfor %}
+Removed statements:
+{% for edge in removed %}({{edge.s}})-[{{edge.p}}]->({{edge.o}})
+{% endfor %}
+Use only the provided knowledge statements to respond to the following:
+{{query}}
