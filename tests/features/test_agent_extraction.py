@@ -1,12 +1,15 @@
-"""Contract for the generated TrustGraph 3.1 agent extraction flow."""
+"""Contract for the generated TrustGraph agent extraction flows."""
 
 import json
+
+import pytest
 
 from helpers import extract_launches, find_processor, minimal_config, run_packager
 
 
-def test_agent_extraction_blueprint_wires_the_launched_processor():
-    _, files = run_packager(minimal_config([]), template="3.1", version="3.1.0-rc9")
+@pytest.mark.parametrize("template,version", [("3.1", "3.1.2"), ("3.2", "3.2.0-alpha1")])
+def test_agent_extraction_blueprint_wires_the_launched_processor(template, version):
+    _, files = run_packager(minimal_config([]), template=template, version=version)
     launches = extract_launches(files)
     processor = find_processor(launches["ingest"], "kg-extract-agent")
     assert processor["class"] == "trustgraph.extract.kg.agent.Processor"

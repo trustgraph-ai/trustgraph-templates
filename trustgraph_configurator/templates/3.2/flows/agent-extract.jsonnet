@@ -21,11 +21,13 @@ local response = helpers.response;
         // Agent-based knowledge extraction processor
         // Uses AI agents with tools to extract structured knowledge
         "kg-extract-agent:{id}": {
-            input: flow("chunk-load:{workspace}:{id}"),                       // Input text chunks
-            triples: flow("triples-store:{workspace}:{id}"),                  // Output knowledge triples
-            "entity-contexts": flow("entity-contexts-load:{workspace}:{id}"), // Entity context information
-            "agent-request": request("agent:{workspace}:{id}"),               // Agent service requests
-            "agent-response": response("agent:{workspace}:{id}"),             // Agent service responses
+            topics: {
+                input: flow("chunk-load:{workspace}:{id}"),
+                triples: flow("triples-store:{workspace}:{id}"),
+                "entity-contexts": flow("entity-contexts-load:{workspace}:{id}"),
+                "agent-request": request("agent:{workspace}:{id}"),
+                "agent-response": response("agent:{workspace}:{id}"),
+            },
         },
     },
 
