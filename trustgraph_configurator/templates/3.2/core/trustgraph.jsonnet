@@ -10,6 +10,7 @@ local config  = import "../runtime-config/trustgraph-config.jsonnet";
 local control = import "control.jsonnet";
 local ingest = import "ingest.jsonnet";
 local rag = import "rag.jsonnet";
+local execution = import "execution.jsonnet";
 local api_gateway = import "api-gateway.jsonnet";
 local docling_decoder = import "docling-decoder.jsonnet";
 local ui = import "../ui/trustgraph-ui.jsonnet";
@@ -25,6 +26,6 @@ local ui = import "../ui/trustgraph-ui.jsonnet";
         "log-level":: "INFO",
     },
 
-} + control + ingest + rag + api_gateway + docling_decoder
+} + control + ingest + rag + execution + api_gateway + docling_decoder
   + ui + config
 
