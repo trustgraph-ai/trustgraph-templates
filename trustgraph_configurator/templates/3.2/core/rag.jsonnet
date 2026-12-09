@@ -7,7 +7,6 @@ local url = import "values/url.jsonnet";
 {
 
     parameters +:: {
-        "agent-manager-concurrency": 1,
         "graph-diff-rag-concurrency": 1,
         "graph-rag-concurrency": 1,
         "graph-rag-entity-limit": 50,
@@ -26,15 +25,8 @@ local url = import "values/url.jsonnet";
         "structured-diag-concurrency": 1,
         "sparql-query-concurrency": 1,
         "prompt-rag-concurrency": 1,
-        "mcp-tool-concurrency": 1,
         "ontology-concurrency": 1,
         "nl-sparql-concurrency": 1,
-        "orchestrator-concurrency": 1,
-        "query-formulation-concurrency": 1,
-        "planner-concurrency": 1,
-        "verification-concurrency": 1,
-        "policy-concurrency": 1,
-        "action-concurrency": 1,
         "concept-extraction-concurrency": 1,
         "knowledge-retrieval-concurrency": 1,
         "sparql-nl-query-concurrency": 1,
@@ -59,7 +51,6 @@ local url = import "values/url.jsonnet";
 
         local pars = $.parameters,
 
-        local agentManagerConc = pars["agent-manager-concurrency"],
         local graphDiffRagConc = pars["graph-diff-rag-concurrency"],
         local graphRagConc = pars["graph-rag-concurrency"],
         local entityLimit = pars["graph-rag-entity-limit"],
@@ -76,15 +67,8 @@ local url = import "values/url.jsonnet";
         local structuredDiagConc = pars["structured-diag-concurrency"],
         local sparqlQueryConc = pars["sparql-query-concurrency"],
         local promptRagConc = pars["prompt-rag-concurrency"],
-        local mcpToolConc = pars["mcp-tool-concurrency"],
         local ontologyConc = pars["ontology-concurrency"],
         local nlSparqlConc = pars["nl-sparql-concurrency"],
-        local orchestratorConc = pars["orchestrator-concurrency"],
-        local queryFormulationConc = pars["query-formulation-concurrency"],
-        local plannerConc = pars["planner-concurrency"],
-        local verificationConc = pars["verification-concurrency"],
-        local policyConc = pars["policy-concurrency"],
-        local actionConc = pars["action-concurrency"],
         local conceptExtractionConc = pars["concept-extraction-concurrency"],
         local knowledgeRetrievalConc = pars["knowledge-retrieval-concurrency"],
         local sparqlNlQueryConc = pars["sparql-nl-query-concurrency"],
@@ -96,7 +80,6 @@ local url = import "values/url.jsonnet";
         local replicas = pars["rag-replicas"],
 
         local retrieval = "trustgraph.retrieval",
-        local agentOrchestrator = "trustgraph.agent.orchestrator.Processor",
         local graphDiffRag = "%s.graph_diff_rag.rag.Processor" % retrieval,
         local graphRag = "%s.graph_rag.Processor" % retrieval,
         local documentRag = "%s.document_rag.Processor" % retrieval,
@@ -105,15 +88,8 @@ local url = import "values/url.jsonnet";
         local structuredDiag = "%s.structured_diag.Processor" % retrieval,
         local sparql = "trustgraph.query.sparql.Processor",
         local promptProc = "trustgraph.prompt.template.Processor",
-        local mcpTool = "trustgraph.agent.mcp_tool.Service",
         local ontology = "trustgraph.ontology.Processor",
         local nlSparql = "trustgraph.retrieval.nl_sparql.Processor",
-        local orchestrator = "trustgraph.execution.orchestrator.Processor",
-        local queryFormulation = "trustgraph.execution.query_formulation.service.Processor",
-        local planner = "trustgraph.execution.planner.service.Processor",
-        local verification = "trustgraph.execution.verification.service.Processor",
-        local policy = "trustgraph.execution.policy.service.Processor",
-        local actionWorker = "trustgraph.execution.action_worker.service.Processor",
         local conceptExtraction = "trustgraph.retrieval.concept_extraction.service.Processor",
         local knowledgeRetrieval = "trustgraph.retrieval.knowledge_retrieval.service.Processor",
         local sparqlNlQuery = "trustgraph.retrieval.sparql_nl_query.Processor",
@@ -125,27 +101,6 @@ local url = import "values/url.jsonnet";
 		{
 		    "launch.yaml": std.manifestYamlDoc({
                         processors: [
-                            {
-                                class: agentOrchestrator,
-                                params: {
-                                    id: "agent-manager",
-                                    concurrency: agentManagerConc,
-                                } + $["pub-sub-params"],
-                            },
-                            {
-                                class: orchestrator,
-                                params: {
-                                    id: "orchestrator",
-                                    concurrency: orchestratorConc,
-                                } + $["pub-sub-params"],
-                            },
-                            {
-                                class: queryFormulation,
-                                params: {
-                                    id: "query-formulation",
-                                    concurrency: queryFormulationConc,
-                                } + $["pub-sub-params"],
-                            },
                             {
                                 class: graphDiffRag,
                                 params: {
@@ -232,34 +187,6 @@ local url = import "values/url.jsonnet";
                                 } + $["pub-sub-params"],
                             },
                             {
-                                class: planner,
-                                params: {
-                                    id: "planner",
-                                    concurrency: plannerConc,
-                                } + $["pub-sub-params"],
-                            },
-                            {
-                                class: verification,
-                                params: {
-                                    id: "verification",
-                                    concurrency: verificationConc,
-                                } + $["pub-sub-params"],
-                            },
-                            {
-                                class: policy,
-                                params: {
-                                    id: "policy",
-                                    concurrency: policyConc,
-                                } + $["pub-sub-params"],
-                            },
-                            {
-                                class: actionWorker,
-                                params: {
-                                    id: "action",
-                                    concurrency: actionConc,
-                                } + $["pub-sub-params"],
-                            },
-                            {
                                 class: knowledgeRetrieval,
                                 params: {
                                     id: "knowledge-retrieval",
@@ -271,13 +198,6 @@ local url = import "values/url.jsonnet";
                                 params: {
                                     id: "concept-extraction",
                                     concurrency: conceptExtractionConc,
-                                } + $["pub-sub-params"],
-                            },
-                            {
-                                class: mcpTool,
-                                params: {
-                                    id: "mcp-tool",
-                                    concurrency: mcpToolConc,
                                 } + $["pub-sub-params"],
                             },
                         ] + $["rag"]["rag-extra-processors"]
