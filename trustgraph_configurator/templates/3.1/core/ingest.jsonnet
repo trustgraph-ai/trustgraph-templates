@@ -7,6 +7,7 @@ local url = import "values/url.jsonnet";
 {
 
     parameters +:: {
+        "kg-extract-agent-concurrency": 1,
         "kg-extract-definitions-concurrency": 1,
         "kg-extract-ontology-concurrency": 1,
         "kg-extract-relationships-concurrency": 1,
@@ -26,6 +27,7 @@ local url = import "values/url.jsonnet";
 
         local pars = $.parameters,
 
+        local exAgentConc = pars["kg-extract-agent-concurrency"],
         local exDefinitionsConc =
             pars["kg-extract-definitions-concurrency"],
         local exOntologyConc =
@@ -54,6 +56,13 @@ local url = import "values/url.jsonnet";
                                 class: "trustgraph.chunking." + chunkerType + ".Processor",
                                 params: {
                                     id: "chunker",
+                                } + $["pub-sub-params"],
+                            },
+                            {
+                                class: "trustgraph.extract.kg.agent.Processor",
+                                params: {
+                                    id: "kg-extract-agent",
+                                    concurrency: exAgentConc,
                                 } + $["pub-sub-params"],
                             },
                             {

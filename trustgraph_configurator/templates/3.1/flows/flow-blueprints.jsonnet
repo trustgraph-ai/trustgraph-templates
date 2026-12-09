@@ -7,6 +7,7 @@
 local graph_store = import "graph-store.jsonnet";
 local document_store = import "document-store.jsonnet";
 local structured_store = import "structured-store.jsonnet";
+local agent_extract = import "agent-extract.jsonnet";
 local graphrag_extract = import "graphrag-extract.jsonnet";
 local ontorag_extract = import "ontorag-extract.jsonnet";
 local structured_extract = import "structured-extract.jsonnet";
@@ -21,6 +22,7 @@ local kgcore = import "kgcore.jsonnet";
         "graph-store": graph_store,
         "document-store": document_store,
         "structured-store": structured_store,
+        "agent-extract": agent_extract,
         "graphrag-extract": graphrag_extract,
         "ontorag-extract": ontorag_extract,
         "structured-extract": structured_extract,
@@ -41,6 +43,17 @@ local kgcore = import "kgcore.jsonnet";
       $["flow-blocks"]["graphrag-extract"] +
       $["flow-blocks"]["kgcore"] +
       $["flow-blocks"]["structured-store"],
+
+    // Graph RAG using the agent as the document extractor.
+    "agent-extraction": {
+        description: "Graph RAG with agent-based knowledge extraction",
+        tags: ["graph-rag", "kgcore", "agent-extraction"],
+    } +
+      $["flow-blocks"]["graph-store"] +
+      $["flow-blocks"]["agent-extract"] +
+      $["flow-blocks"]["agent"] +
+      $["flow-blocks"]["load"] +
+      $["flow-blocks"]["kgcore"],
 
     // Structured RAG only
     "structured": {
