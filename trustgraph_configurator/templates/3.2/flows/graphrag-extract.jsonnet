@@ -56,6 +56,7 @@ local librarian_response = helpers.librarian_response;
                 "librarian-response": librarian_response,
             },
         },
+
         "action:{id}" +: {
             topics +: {
                 "extract-definitions-request": request("extract-definitions:{workspace}:{id}"),
@@ -64,6 +65,7 @@ local librarian_response = helpers.librarian_response;
                 "extract-relationships-response": response("extract-relationships:{workspace}:{id}"),
             },
         },
+
     },
 
     // No blueprint-level processors needed
