@@ -118,8 +118,8 @@ llm_services + mcp_service + {
         },
 
         // Action worker executes individual plan steps
-        "action:{id}": {
-            topics: {
+        "action:{id}" +: {
+            topics +: {
                 request: request("action:{workspace}:{id}"),
                 response: response("action:{workspace}:{id}"),
                 "graph-rag-request": request("graph-rag:{workspace}:{id}"),
