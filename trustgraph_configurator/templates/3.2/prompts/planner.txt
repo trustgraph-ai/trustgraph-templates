@@ -54,32 +54,40 @@ Rules:
 
 Example — single-step plan:
 
+  graph-rag-query has output port "response" (TextBlobArtifact).
+  The plan output is named "answer". The step outputs key is the
+  capability's port name, the value references the plan output.
+
   {
     "inputs": {
-      "query": "TextBlobArtifact"
+      "question": "TextBlobArtifact"
     },
     "outputs": {
-      "response": "TextBlobArtifact"
+      "answer": "TextBlobArtifact"
     },
     "steps": [
       {
         "step_id": "1",
         "capability": "graph-rag-query",
         "depends_on": [],
-        "params": {"query": "input:query"},
-        "outputs": {"response": "output:response"}
+        "params": {"query": "input:question"},
+        "outputs": {"response": "output:answer"}
       }
     ]
   }
 
 Example — multi-step plan:
 
+  llm-synthesis has output port "response" (TextBlobArtifact).
+  The plan output is named "report". The step outputs key is the
+  capability's port name ("response"), not the plan output name.
+
   {
     "inputs": {
       "query": "TextBlobArtifact"
     },
     "outputs": {
-      "report": "ReportArtifact"
+      "report": "TextBlobArtifact"
     },
     "steps": [
       {
@@ -104,7 +112,7 @@ Example — multi-step plan:
           "context": "ref:1B:subgraph",
           "goal": "input:query"
         },
-        "outputs": {"report": "output:report"}
+        "outputs": {"response": "output:report"}
       }
     ]
   }
