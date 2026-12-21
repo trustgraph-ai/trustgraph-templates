@@ -251,28 +251,40 @@
             "prompt": importstr "planner.txt",
             "response-type": "json",
             "schema": {
-                "type": "array",
-                "items": {
-                    "type": "object",
-                    "properties": {
-                        "step_id": {"type": "string"},
-                        "capability": {"type": "string"},
-                        "depends_on": {
-                            "type": "array",
-                            "items": {"type": "string"},
-                        },
-                        "params": {
+                "type": "object",
+                "properties": {
+                    "inputs": {"type": "object"},
+                    "outputs": {"type": "object"},
+                    "steps": {
+                        "type": "array",
+                        "items": {
                             "type": "object",
-                            "additionalProperties": {"type": "string"},
+                            "properties": {
+                                "step_id": {"type": "string"},
+                                "capability": {"type": "string"},
+                                "depends_on": {
+                                    "type": "array",
+                                    "items": {"type": "string"},
+                                },
+                                "params": {
+                                    "type": "object",
+                                    "additionalProperties": {"type": "string"},
+                                },
+                                "outputs": {
+                                    "type": "object",
+                                    "additionalProperties": {"type": "string"},
+                                },
+                            },
+                            "required": [
+                                "step_id",
+                                "capability",
+                                "depends_on",
+                                "params",
+                            ],
                         },
                     },
-                    "required": [
-                        "step_id",
-                        "capability",
-                        "depends_on",
-                        "params",
-                    ],
                 },
+                "required": ["inputs", "outputs", "steps"],
             }
         },
 
