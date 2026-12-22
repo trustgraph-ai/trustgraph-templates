@@ -14,13 +14,14 @@ A plan is a JSON object with three sections:
   steps:   array of step objects forming the execution DAG.
 
 Each step has:
-- step_id: a short unique identifier (e.g. "1A", "2B", "3")
+- step-id: a short unique identifier (e.g. "1", "2", "3")
 - capability: the name of the capability to invoke
-- depends_on: list of step_ids that must complete before this step
+- depends-on: list of step-ids that must complete before this step
 - params: dictionary mapping input port names to values
 - outputs: dictionary mapping output port names to plan outputs
 
-Param values are always strings:
+Param values are always JSON strings — even numbers and booleans
+(use "5", not 5; "true", not true):
 - To reference a plan input, use "input:NAME" where NAME matches a
   key in the plan's inputs section.
 - To wire an output from a previous step, use "ref:STEP_ID:OUTPUT_NAME"
@@ -30,14 +31,16 @@ Param values are always strings:
   The system wraps these into the correct artifact type automatically —
   never construct artifact objects yourself.
 - ref: values create implicit dependencies — you do not need to repeat
-  them in depends_on.
+  them in depends-on.
 
 Step outputs map a capability's output port to a plan output:
 - Use "output:NAME" where NAME matches a key in the plan's outputs
   section.
-- Only steps whose outputs should be delivered to the caller need
+- Only the final step(s) that deliver results to the caller need
   output mappings. Intermediate steps that feed other steps via ref:
-  do not need them.
+  MUST have "outputs": {}.
+- Do NOT put "output:NAME" on a step unless NAME is declared in the
+  plan's top-level outputs section.
 - Multiple steps may push to the same plan output.
 
 Rules:
@@ -47,6 +50,10 @@ Rules:
 - ref: values must reference an output port that exists on the source
   step's capability, and whose artifact type is compatible with the
   target input port.
+- The artifact type declared in plan inputs MUST match the
+  artifact_type of the capability input port it connects to.
+- The artifact type declared in plan outputs MUST match the
+  artifact_type of the capability output port mapped to it.
 - Required inputs must be provided. Optional inputs may be omitted.
 - Keep plans minimal — only include steps needed for the goal.
 - Every plan input must be referenced by at least one step.
@@ -67,9 +74,9 @@ Example — single-step plan:
     },
     "steps": [
       {
-        "step_id": "1",
+        "step-id": "1",
         "capability": "graph-rag-query",
-        "depends_on": [],
+        "depends-on": [],
         "params": {"query": "input:question"},
         "outputs": {"response": "output:answer"}
       }
@@ -78,9 +85,10 @@ Example — single-step plan:
 
 Example — multi-step plan:
 
-  llm-synthesis has output port "response" (TextBlobArtifact).
-  The plan output is named "report". The step outputs key is the
-  capability's port name ("response"), not the plan output name.
+  Step 1 extracts concepts. Step 2 retrieves knowledge using step 1's
+  output (the ref: creates an implicit dependency). Step 3 synthesises
+  the final report. Only step 3 maps to a plan output — the others
+  are intermediate and have "outputs": {}.
 
   {
     "inputs": {
@@ -91,25 +99,25 @@ Example — multi-step plan:
     },
     "steps": [
       {
-        "step_id": "1A",
+        "step-id": "1",
         "capability": "concept-extraction",
-        "depends_on": [],
+        "depends-on": [],
         "params": {"query": "input:query"},
         "outputs": {}
       },
       {
-        "step_id": "1B",
+        "step-id": "2",
         "capability": "knowledge-retrieval",
-        "depends_on": [],
-        "params": {"keywords": "ref:1A:keywords"},
+        "depends-on": [],
+        "params": {"keywords": "ref:1:keywords"},
         "outputs": {}
       },
       {
-        "step_id": "2",
+        "step-id": "3",
         "capability": "llm-synthesis",
-        "depends_on": [],
+        "depends-on": [],
         "params": {
-          "context": "ref:1B:subgraph",
+          "context": "ref:2:subgraph",
           "goal": "input:query"
         },
         "outputs": {"response": "output:report"}
@@ -117,8 +125,8 @@ Example — multi-step plan:
     ]
   }
 
-Use exactly these field names. Respond with a JSON plan object.
-No other text.
+Output raw JSON only. Do not wrap the output in markdown code fences
+or include any commentary. Use exactly these field names.
 
 Available capabilities:
 
@@ -126,7 +134,7 @@ Available capabilities:
   {{cap.name}} ({{cap.type}})
     {{cap.description}}
 {% if cap.inputs %}{% for inp in cap.inputs %}    Input: {{inp.port}}: {{inp.artifact_type}}{% if inp.optional %} (optional){% endif %}
-{% endfor %}{% else %}    Inputs: none (source — query passed as parameter)
+{% endfor %}{% else %}    Inputs: none (takes no params — use {})
 {% endif %}{% for out in cap.outputs %}    Output: {{out.port}}: {{out.artifact_type}}
 {% endfor %}
 {% endfor %}
