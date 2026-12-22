@@ -260,15 +260,14 @@
                         "items": {
                             "type": "object",
                             "properties": {
-                                "step_id": {"type": "string"},
+                                "step-id": {"type": "string"},
                                 "capability": {"type": "string"},
-                                "depends_on": {
+                                "depends-on": {
                                     "type": "array",
                                     "items": {"type": "string"},
                                 },
                                 "params": {
                                     "type": "object",
-                                    "additionalProperties": {"type": "string"},
                                 },
                                 "outputs": {
                                     "type": "object",
@@ -276,9 +275,9 @@
                                 },
                             },
                             "required": [
-                                "step_id",
+                                "step-id",
                                 "capability",
-                                "depends_on",
+                                "depends-on",
                                 "params",
                             ],
                         },
