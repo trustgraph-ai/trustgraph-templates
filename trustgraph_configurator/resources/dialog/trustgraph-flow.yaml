@@ -21,7 +21,7 @@ steps:
         - label: "TrustGraph 3.2"
           value: "3.2"
           description: "Execution framework with full explainability integration, extended orchestration, and enhanced planner capabilities"
-          badge: development
+          badge: pre-release
         - label: "TrustGraph 2.11"
           value: "2.11"
           description: "Improved ontology support with CLI ontology utilities and NL-to-SPARQL retrieval"
