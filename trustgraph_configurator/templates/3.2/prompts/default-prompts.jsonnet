@@ -253,6 +253,7 @@
             "schema": {
                 "type": "object",
                 "properties": {
+                    "reasoning": {"type": "string"},
                     "inputs": {"type": "object"},
                     "outputs": {"type": "object"},
                     "steps": {
@@ -266,7 +267,7 @@
                                     "type": "array",
                                     "items": {"type": "string"},
                                 },
-                                "params": {
+                                "inputs": {
                                     "type": "object",
                                 },
                                 "outputs": {
@@ -278,7 +279,7 @@
                                 "step-id",
                                 "capability",
                                 "depends-on",
-                                "params",
+                                "inputs",
                             ],
                         },
                     },
