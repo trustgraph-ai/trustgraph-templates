@@ -24,6 +24,12 @@
             "name": "3.2",
             "description": "Execution framework with full explainability integration, extended orchestration, and enhanced planner capabilities",
             "version": "3.2.4",
+            "status": "pre-release"
+        },
+        {
+            "name": "3.3",
+            "description": "Execution framework with full explainability integration, extended orchestration, and enhanced planner capabilities",
+            "version": "3.3.0-alpha1",
             "status": "development"
         }
     ],
