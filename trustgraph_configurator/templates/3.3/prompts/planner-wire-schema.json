@@ -1,0 +1,44 @@
+{
+    "type": "object",
+    "properties": {
+        "reasoning": {"type": "string"},
+        "inputs": {
+            "type": "object",
+            "additionalProperties": {"type": "string"}
+        },
+        "outputs": {
+            "type": "object",
+            "additionalProperties": {"type": "string"}
+        },
+        "steps": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "step-id": {"type": "string"},
+                    "capability": {"type": "string"},
+                    "depends-on": {
+                        "type": "array",
+                        "items": {"type": "string"}
+                    },
+                    "inputs": {
+                        "type": "object",
+                        "additionalProperties": {"type": "string"}
+                    },
+                    "outputs": {
+                        "type": "object",
+                        "additionalProperties": {"type": "string"}
+                    }
+                },
+                "required": [
+                    "step-id",
+                    "capability",
+                    "depends-on",
+                    "inputs",
+                    "outputs"
+                ]
+            }
+        }
+    },
+    "required": ["reasoning", "inputs", "outputs", "steps"]
+}

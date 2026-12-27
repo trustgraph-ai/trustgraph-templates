@@ -1,0 +1,36 @@
+{
+    "oneOf": [
+        {
+            "type": "object",
+            "properties": {
+                "type": { "const": "entity" },
+                "entity": { "type": "string" },
+                "entity_type": { "type": "string" }
+            },
+            "required": ["type", "entity", "entity_type"]
+        },
+        {
+            "type": "object",
+            "properties": {
+                "type": { "const": "relationship" },
+                "subject": { "type": "string" },
+                "subject_type": { "type": "string" },
+                "relation": { "type": "string" },
+                "object": { "type": "string" },
+                "object_type": { "type": "string" }
+            },
+            "required": ["type", "subject", "subject_type", "relation", "object", "object_type"]
+        },
+        {
+            "type": "object",
+            "properties": {
+                "type": { "const": "attribute" },
+                "entity": { "type": "string" },
+                "entity_type": { "type": "string" },
+                "attribute": { "type": "string" },
+                "value": { "type": "string" }
+            },
+            "required": ["type", "entity", "entity_type", "attribute", "value"]
+        }
+    ]
+}

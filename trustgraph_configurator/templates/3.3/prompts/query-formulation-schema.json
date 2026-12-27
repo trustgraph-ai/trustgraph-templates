@@ -1,0 +1,51 @@
+{
+    "type": "object",
+    "required": ["version", "type", "table", "columns"],
+    "additionalProperties": false,
+    "properties": {
+        "version": { "const": "1" },
+        "type": { "const": "select" },
+        "table": { "type": "string" },
+        "columns": {
+            "type": "array",
+            "items": { "type": "string" }
+        },
+        "filters": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["column", "op"],
+                "additionalProperties": false,
+                "properties": {
+                    "column": { "type": "string" },
+                    "op": {
+                        "type": "string",
+                        "enum": ["eq", "ne", "lt", "lte", "gt", "gte", "in", "like", "is_null", "is_not_null"]
+                    },
+                    "value": {
+                        "oneOf": [
+                            { "type": "string" },
+                            { "type": "number" },
+                            { "type": "boolean" },
+                            { "type": "array", "items": { "type": "string" } },
+                            { "type": "null" }
+                        ]
+                    }
+                }
+            }
+        },
+        "order_by": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["column", "direction"],
+                "additionalProperties": false,
+                "properties": {
+                    "column": { "type": "string" },
+                    "direction": { "enum": ["asc", "desc"] }
+                }
+            }
+        },
+        "limit": { "type": "integer" }
+    }
+}

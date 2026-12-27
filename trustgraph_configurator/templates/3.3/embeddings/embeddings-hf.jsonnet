@@ -1,6 +1,5 @@
 local images = import "values/images.jsonnet";
 local url = import "values/url.jsonnet";
-local prompts = import "prompts/mixtral.jsonnet";
 local models = import "parameters/embeddings-huggingface.jsonnet";
 
 {

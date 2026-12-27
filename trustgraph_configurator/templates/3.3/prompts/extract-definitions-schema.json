@@ -1,0 +1,15 @@
+{
+    "type": "object",
+    "properties": {
+        "entity": {
+            "type": "string"
+        },
+        "definition": {
+            "type": "string"
+        }
+    },
+    "required": [
+        "entity",
+        "definition"
+    ]
+}

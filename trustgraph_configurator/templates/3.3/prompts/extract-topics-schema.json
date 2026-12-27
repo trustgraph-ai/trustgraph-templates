@@ -1,0 +1,15 @@
+{
+    "type": "object",
+    "properties": {
+        "topic": {
+            "type": "string"
+        },
+        "definition": {
+            "type": "string"
+        }
+    },
+    "required": [
+        "topic",
+        "definition"
+    ]
+}

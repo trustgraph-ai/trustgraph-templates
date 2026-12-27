@@ -1,0 +1,15 @@
+{
+    "type": "array",
+    "items": {
+        "type": "object",
+        "properties": {
+            "goal": {"type": "string"},
+            "tool_hint": {"type": "string"},
+            "depends_on": {
+                "type": "array",
+                "items": {"type": "integer"}
+            }
+        },
+        "required": ["goal"]
+    }
+}

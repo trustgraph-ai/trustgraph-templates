@@ -1,0 +1,23 @@
+{
+    "type": "object",
+    "properties": {
+        "entities": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "mention": {
+                        "type": "string",
+                        "description": "Entity name as it appears in the question"
+                    },
+                    "type": {
+                        "type": "string",
+                        "description": "Ontology class id the entity belongs to"
+                    }
+                },
+                "required": ["mention", "type"]
+            }
+        }
+    },
+    "required": ["entities"]
+}
