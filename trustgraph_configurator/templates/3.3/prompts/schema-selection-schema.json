@@ -1,0 +1,7 @@
+{
+    "type": "array",
+    "items": {
+        "type": "string"
+    },
+    "description": "An array of schema names that are relevant to answering the given question"
+}

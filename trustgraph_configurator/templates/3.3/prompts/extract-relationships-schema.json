@@ -1,0 +1,23 @@
+{
+    "type": "object",
+    "properties": {
+        "subject": {
+            "type": "string"
+        },
+        "predicate": {
+            "type": "string"
+        },
+        "object": {
+            "type": "string"
+        },
+        "object-entity": {
+            "type": "boolean"
+        }
+    },
+    "required": [
+        "subject",
+        "predicate",
+        "object",
+        "object-entity"
+    ]
+}

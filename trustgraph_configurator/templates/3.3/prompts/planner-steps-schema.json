@@ -1,0 +1,32 @@
+{
+    "type": "object",
+    "properties": {
+        "reasoning": {"type": "string"},
+        "inputs": {
+            "type": "array",
+            "items": {"type": "string"}
+        },
+        "steps": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "step-id": {"type": "string"},
+                    "capability": {"type": "string"},
+                    "depends-on": {
+                        "type": "array",
+                        "items": {"type": "string"}
+                    },
+                    "purpose": {"type": "string"}
+                },
+                "required": [
+                    "step-id",
+                    "capability",
+                    "depends-on",
+                    "purpose"
+                ]
+            }
+        }
+    },
+    "required": ["reasoning", "inputs", "steps"]
+}

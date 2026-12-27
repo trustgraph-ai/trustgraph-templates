@@ -1,0 +1,24 @@
+{
+    "oneOf": [
+        {
+            "type": "object",
+            "properties": {
+                "type": { "const": "definition" },
+                "entity": { "type": "string" },
+                "definition": { "type": "string" }
+            },
+            "required": ["type", "entity", "definition"]
+        },
+        {
+            "type": "object",
+            "properties": {
+                "type": { "const": "relationship" },
+                "subject": { "type": "string" },
+                "predicate": { "type": "string" },
+                "object": { "type": "string" },
+                "object-entity": { "type": "boolean" }
+            },
+            "required": ["type", "subject", "predicate", "object"]
+        }
+    ]
+}
