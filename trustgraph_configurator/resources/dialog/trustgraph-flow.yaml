@@ -18,15 +18,19 @@ steps:
     input:
       type: select
       options:
+        - label: "TrustGraph 3.3"
+          value: "3.3"
+          description: "Pre-release placeholder for next release"
+          badge: development
         - label: "TrustGraph 3.2"
           value: "3.2"
           description: "Execution framework with full explainability integration, extended orchestration, and enhanced planner capabilities"
-          badge: pre-release
+          badge: stable
+          recommended: true
         - label: "TrustGraph 2.11"
           value: "2.11"
           description: "Improved ontology support with CLI ontology utilities and NL-to-SPARQL retrieval"
           badge: stable
-          recommended: true
         - label: "TrustGraph 2.10"
           value: "2.10"
           description: "SHACL-AF policy filtering, IAM user context, guided graph traversal, TriG/named graph support, and streaming policy service"

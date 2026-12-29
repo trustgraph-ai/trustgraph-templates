@@ -10,18 +10,18 @@
             "name": "2.11",
             "description": "Improved ontology support with CLI ontology utilities and NL-to-SPARQL retrieval",
             "version": "2.11.9",
-            "status": "stable",
-            "recommended": true
+            "status": "stable"
         },
         {
             "name": "3.2",
             "description": "Execution framework with full explainability integration, extended orchestration, and enhanced planner capabilities",
             "version": "3.2.5",
-            "status": "pre-release"
+            "status": "stable",
+            "recommended": true
         },
         {
             "name": "3.3",
-            "description": "Execution framework with full explainability integration, extended orchestration, and enhanced planner capabilities",
+            "description": "Pre-release placeholder for next release",
             "version": "3.3.0-alpha3",
             "status": "development"
         }
