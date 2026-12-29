@@ -1,35 +1,39 @@
 {
     "type": "string",
     "description": "LLM model to use",
-    "default": "claude-sonnet-4-5",
+    "default": "deepseek-v4.1-flash-1214",
     "enum": [
         {
-            id: "claude-sonnet-4-5",
-            description: "Claude Sonnet 4.5 (fast, intelligent)"
+            id: "deepseek-v4.1-flash-1214",
+            description: "DeepSeek v4.1 Flash 1214 (reasoning, tool calling, low cost)"
         },
         {
-            id: "claude-opus-4",
-            description: "Claude Opus 4 (highest intelligence)"
+            id: "claude-haiku-5.5",
+            description: "Claude Haiku 5.5 (high-throughput, PDF/file parsing)"
         },
         {
-            id: "claude-haiku-3-5",
-            description: "Claude Haiku 3.5 (fastest, cheapest)"
+            id: "gpt-6-luna",
+            description: "GPT-6 Luna (structured extraction, file input)"
         },
         {
-            id: "gpt-5.2",
-            description: "GPT-5.2 (flagship OpenAI)"
+            id: "claude-sonnet-5.6",
+            description: "Claude Sonnet 5.6 (fast, intelligent)"
         },
         {
-            id: "gpt-4.1",
-            description: "GPT-4.1 (coding + long context)"
+            id: "claude-opus-5.6",
+            description: "Claude Opus 5.6 (highest intelligence)"
         },
         {
-            id: "gemini-2.5-pro",
-            description: "Gemini 2.5 Pro (Google flagship)"
+            id: "gemini-4-neon",
+            description: "Gemini 4 Neon (latest Google)"
         },
         {
-            id: "gemini-2.5-flash",
-            description: "Gemini 2.5 Flash (fast, affordable)"
+            id: "glm-5.3-flash",
+            description: "GLM-5.3 Flash (video + image + text, low cost)"
+        },
+        {
+            id: "grok-4.7",
+            description: "Grok 4.7 (xAI)"
         },
     ],
     "required": true
