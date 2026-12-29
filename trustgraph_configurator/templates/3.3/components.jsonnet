@@ -24,6 +24,7 @@
    "ollama": import "llm/ollama.jsonnet",
    "near-ai": import "llm/near-ai.jsonnet",
    "openai": import "llm/openai.jsonnet",
+   "opendesign": import "llm/opendesign.jsonnet",
    "vertexai": import "llm/vertexai.jsonnet",
    "tgi": import "llm/tgi.jsonnet",
    "vllm": import "llm/vllm.jsonnet",
