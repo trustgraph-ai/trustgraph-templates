@@ -148,6 +148,13 @@ documentation:
       when: "model_deployment = 'ollama' and platform in ['docker-compose', 'podman-compose']"
 
     - id: model-setup
+      goal: "Configure OpenDesign Router integration"
+      category: model
+      priority: 1
+      file: model/opendesign-compose.md
+      when: "model_deployment = 'opendesign' and platform in ['docker-compose', 'podman-compose']"
+
+    - id: model-setup
       goal: "Configure Near AI integration"
       category: model
       priority: 1
@@ -275,6 +282,15 @@ documentation:
       priority: 1
       file: model/ollama-k8s.md
       when: "model_deployment = 'ollama' and platform in ['gke', 'eks', 'aks', 'minikube', 'scw', 'ovh', 'ali']"
+      vars:
+        namespace: "k8s.namespace"
+
+    - id: model-setup
+      goal: "Configure OpenDesign Router integration"
+      category: model
+      priority: 1
+      file: model/opendesign-k8s.md
+      when: "model_deployment = 'opendesign' and platform in ['gke', 'eks', 'aks', 'minikube', 'scw', 'ovh', 'ali']"
       vars:
         namespace: "k8s.namespace"
 
