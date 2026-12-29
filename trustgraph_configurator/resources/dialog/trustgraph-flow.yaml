@@ -238,6 +238,10 @@ steps:
           icon: "lm-studio"
           description: "Easy local LLM running. Very usable, great support. Commercial, free for personal use."
         # Cloud API Providers
+        - label: "OpenDesign Router"
+          value: "opendesign"
+          icon: "opendesign"
+          description: "Unified gateway providing access to 100+ text, reasoning, and multimodal models with a single API key. Requires API key."
         - label: "Near AI"
           value: "near-ai"
           icon: "near"

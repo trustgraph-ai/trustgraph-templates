@@ -12,7 +12,6 @@ local models = import "parameters/opendesign.jsonnet";
 
     "opendesign-max-output-tokens":: 4096,
     "opendesign-temperature":: 0.0,
-    "opendesign-variant":: "openai",
     "opendesign-thinking":: "off",
     "opendesign-models":: models,
 
@@ -50,24 +49,22 @@ local models = import "parameters/opendesign.jsonnet";
 		    "launch.yaml": std.manifestYamlDoc({
                         processors: [
                             {
-                                class: "trustgraph.model.text_completion.openai.Processor",
+                                class: "trustgraph.model.text_completion.opendesign.Processor",
                                 params: {
                                     id: "text-completion",
                                     concurrency: textCompletionConc,
                                     max_output_tokens: $["opendesign-max-output-tokens"],
                                     temperature: $["opendesign-temperature"],
-                                    variant: $["opendesign-variant"],
                                     thinking: $["opendesign-thinking"],
                                 } + $["pub-sub-params"],
                             },
                             {
-                                class: "trustgraph.model.text_completion.openai.Processor",
+                                class: "trustgraph.model.text_completion.opendesign.Processor",
                                 params: {
                                     id: "text-completion-rag",
                                     concurrency: textCompletionRagConc,
                                     max_output_tokens: $["opendesign-max-output-tokens"],
                                     temperature: $["opendesign-temperature"],
-                                    variant: $["opendesign-variant"],
                                     thinking: $["opendesign-thinking"],
                                 } + $["pub-sub-params"],
                             },
@@ -77,11 +74,14 @@ local models = import "parameters/opendesign.jsonnet";
             );
 
             local envSecrets = engine.envSecrets("opendesign-credentials")
-                .with_env_var("OPENAI_TOKEN", "opendesign-token", "OPENDESIGN_API_KEY");
+                .with_env_var("OPENDESIGN_API_KEY", "opendesign-key");
 
             local container =
                 engine.container("text-completion")
                     .with_image(images.trustgraph_flow)
+                    .with_environment({
+                        "OPENDESIGN_BASE_URL": "https://amr-link.open-design.ai/v1",
+                    })
                     .with_command([
                         "processor-group",
                         "--log-level",
@@ -91,9 +91,6 @@ local models = import "parameters/opendesign.jsonnet";
                     ])
                     .with_volume_mount(cfgVol, "/etc/trustgraph/")
                     .with_env_var_secrets(envSecrets)
-                    .with_environment({
-                        "OPENAI_BASE_URL": "https://router.open-design.ai/v1",
-                    })
                     .with_limits(cpuLimit, memoryLimit)
                     .with_reservations(
                         cpuReservation,
