@@ -300,10 +300,6 @@ steps:
           value: "vllm"
           icon: "vllm"
           description: "High-throughput LLM serving engine. Self-hosted with OpenAI-compatible API."
-        - label: "Text Generation Inference (TGI)"
-          value: "tgi"
-          icon: "huggingface"
-          description: "Hugging Face's production-ready inference server. Self-hosted with high performance."
     transitions:
       - next: max-output-tokens
 
