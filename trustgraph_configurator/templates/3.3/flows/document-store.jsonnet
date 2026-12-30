@@ -27,6 +27,7 @@ image_to_text_service + {
         // Document embedding storage and retrieval
         "document-embeddings-store": flow_if("document-embeddings-store:{workspace}:{id}"),
         "document-rag": request_response_if("document-rag:{workspace}:{id}"),
+        "multihop-rag": request_response_if("multihop-rag:{workspace}:{id}"),
         "document-embeddings": request_response_if("document-embeddings:{workspace}:{id}"),
     },
 
@@ -49,6 +50,25 @@ image_to_text_service + {
             topics: {
                 request: request("document-rag:{workspace}:{id}"),
                 response: response("document-rag:{workspace}:{id}"),
+                "embeddings-request": request("embeddings:{workspace}:{id}"),
+                "embeddings-response": response("embeddings:{workspace}:{id}"),
+                "prompt-request": request("prompt-rag:{workspace}:{id}"),
+                "prompt-response": response("prompt-rag:{workspace}:{id}"),
+                "document-embeddings-request": request("document-embeddings:{workspace}:{id}"),
+                "document-embeddings-response": response("document-embeddings:{workspace}:{id}"),
+                "reranker-request": request("reranker:{workspace}:{id}"),
+                "reranker-response": response("reranker:{workspace}:{id}"),
+                "keyword-index-request": request("keyword-index:{workspace}:{id}"),
+                "keyword-index-response": response("keyword-index:{workspace}:{id}"),
+                explainability: flow("triples-store:{workspace}:{id}"),
+                "librarian-request": librarian_request,
+                "librarian-response": librarian_response,
+            },
+        },
+        "multihop-rag:{id}": {
+            topics: {
+                request: request("multihop-rag:{workspace}:{id}"),
+                response: response("multihop-rag:{workspace}:{id}"),
                 "embeddings-request": request("embeddings:{workspace}:{id}"),
                 "embeddings-response": response("embeddings:{workspace}:{id}"),
                 "prompt-request": request("prompt-rag:{workspace}:{id}"),

@@ -462,6 +462,12 @@
             },
         },
 
+        "multihop-reflect":: {
+            "prompt": importstr "multihop-reflect.txt",
+            "response-type": "json",
+            "schema": import "multihop-reflect-schema.json",
+        },
+
     }
 
 }
