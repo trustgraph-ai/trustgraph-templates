@@ -1,0 +1,25 @@
+You are evaluating whether retrieved documents contain enough information to answer a question.
+
+Question: {{ query }}
+
+Retrieved documents:
+{% for doc in documents %}
+--- Document {{ loop.index }} ---
+{{ doc }}
+{% endfor %}
+{% if previous_queries %}
+Queries already executed (do not repeat these):
+{% for q in previous_queries %}
+- {{ q }}
+{% endfor %}
+{% endif %}
+
+Decide whether the retrieved documents contain sufficient information to answer the question comprehensively.
+
+You MUST set status to exactly one of these two values: "sufficient" or "follow_up". No other value is accepted.
+
+If the documents are sufficient, set status to "sufficient" and set follow_up_queries to an empty list.
+
+If important information is missing, set status to "follow_up" and set follow_up_queries to a list of 1-3 specific queries that would retrieve the missing information. Each query should target a specific gap. Do not repeat any previously executed query.
+
+Respond with JSON only.

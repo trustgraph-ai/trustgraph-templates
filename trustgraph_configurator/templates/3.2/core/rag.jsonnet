@@ -17,6 +17,10 @@ local url = import "values/url.jsonnet";
         "graph-rag-max-path-length": 2,
         "document-rag-concurrency": 1,
         "document-rag-doc-limit": 20,
+        "multihop-rag-concurrency": 1,
+        "multihop-rag-max-hops": 2,
+        "multihop-rag-doc-limit": 20,
+        "multihop-rag-total-doc-limit": 60,
         // vector | keyword | hybrid; the keyword-index component overrides
         // this to hybrid when included
         "document-rag-retrieval-mode": "vector",
@@ -72,6 +76,10 @@ local url = import "values/url.jsonnet";
         local conceptExtractionConc = pars["concept-extraction-concurrency"],
         local knowledgeRetrievalConc = pars["knowledge-retrieval-concurrency"],
         local sparqlNlQueryConc = pars["sparql-nl-query-concurrency"],
+        local multihopRagConc = pars["multihop-rag-concurrency"],
+        local multihopRagMaxHops = pars["multihop-rag-max-hops"],
+        local multihopRagDocLimit = pars["multihop-rag-doc-limit"],
+        local multihopRagTotalDocLimit = pars["multihop-rag-total-doc-limit"],
 
         local cpuLimit = pars["rag-cpu-limit"],
         local cpuReservation = pars["rag-cpu-reservation"],
@@ -93,6 +101,7 @@ local url = import "values/url.jsonnet";
         local conceptExtraction = "trustgraph.retrieval.concept_extraction.service.Processor",
         local knowledgeRetrieval = "trustgraph.retrieval.knowledge_retrieval.service.Processor",
         local sparqlNlQuery = "trustgraph.retrieval.sparql_nl_query.Processor",
+        local multihopRag = "%s.multihop_rag.rag.Processor" % retrieval,
 
         create:: function(engine)
 
@@ -198,6 +207,16 @@ local url = import "values/url.jsonnet";
                                 params: {
                                     id: "concept-extraction",
                                     concurrency: conceptExtractionConc,
+                                } + $["pub-sub-params"],
+                            },
+                            {
+                                class: multihopRag,
+                                params: {
+                                    id: "multihop-rag",
+                                    concurrency: multihopRagConc,
+                                    max_hops: multihopRagMaxHops,
+                                    doc_limit: multihopRagDocLimit,
+                                    total_doc_limit: multihopRagTotalDocLimit,
                                 } + $["pub-sub-params"],
                             },
                         ] + $["rag"]["rag-extra-processors"]

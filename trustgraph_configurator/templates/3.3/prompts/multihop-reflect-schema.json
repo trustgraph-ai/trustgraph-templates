@@ -1,0 +1,17 @@
+{
+    "type": "object",
+    "properties": {
+        "status": {
+            "type": "string",
+            "enum": ["sufficient", "follow_up"]
+        },
+        "follow_up_queries": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        }
+    },
+    "required": ["status", "follow_up_queries"],
+    "additionalProperties": false
+}
