@@ -125,6 +125,20 @@
       "paletteKey": "cyan",
       "description": "Execute GraphQL queries against structured data.",
       "target": "urn:component:graphql"
+    },
+    {
+      "title": "Action Explorer",
+      "icon": "⚙",
+      "paletteKey": "emerald",
+      "description": "Browse, invoke and inspect execution actions.",
+      "target": "urn:component:action-explorer"
+    },
+    {
+      "title": "Orchestrator",
+      "icon": "⚡",
+      "paletteKey": "amber",
+      "description": "Execute goals with the plan-and-execute orchestrator.",
+      "target": "urn:component:orchestrator"
     }
   ]
 }
