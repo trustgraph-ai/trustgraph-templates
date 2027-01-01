@@ -58,6 +58,11 @@
    // Distributed Garage override (include AFTER garage)
    "garage-cluster": import "backends/garage-cluster.jsonnet",
 
+   // Iceberg REST catalog (Altinity ice-rest-catalog with embedded SQLite).
+   // Requires an S3-compatible object store (e.g. garage) for warehouse storage.
+   "ice-rest-catalog": import "backends/ice-rest-catalog.jsonnet",
+
+
    // External S3-compatible store (AWS S3, R2, managed MinIO, ...). Deploys
    // nothing; wires the librarian to read creds from env-var secrets.
    "object-store-s3": import "backends/object-store-s3.jsonnet",
@@ -128,6 +133,7 @@
    "action-joke": import "action/joke.jsonnet",
    "action-redact": import "action/redact.jsonnet",
    "action-web": import "action/web.jsonnet",
+   "action-iceberg-query": import "action/iceberg-query.jsonnet",
 
    // Does nothing.  But, can be a hack to overwrite parameters
    "null": {},

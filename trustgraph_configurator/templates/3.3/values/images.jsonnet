@@ -16,6 +16,8 @@ local version = import "version.jsonnet";
     etcd: "quay.io/coreos/etcd:v3.6.11",
     minio: "docker.io/minio/minio:v0.20260512.133534-dev",
     garage: "docker.io/dxflrs/garage:v2.3.0",
+    ice_rest_catalog: "docker.io/altinity/ice-rest-catalog:0.24.0",
+    iceberg_action_service: "docker.io/trustgraph/iceberg-action-service:0.12.0",
     milvus: "docker.io/milvusdb/milvus:v2.6.17",
     prometheus: "docker.io/prom/prometheus:v3.11.3",
     grafana: "docker.io/grafana/grafana:13.0.1",
